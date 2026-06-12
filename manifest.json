@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Claude RTL Fix",
+  "version": "1.0.0",
+  "description": "راست‌چین کردن خودکار پیام‌های فارسی در Claude — هر پاراگراف جهتش را از زبان متن تشخیص می‌دهد.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://*.claude.ai/*",
+        "https://claude.com/*",
+        "https://*.claude.com/*"
+      ],
+      "css": ["rtl-fix.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

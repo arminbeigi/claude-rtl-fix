@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Claude RTL Fix — تست</title>
+<style>
+  body {
+    background: #1a1915;
+    color: #e8e6e0;
+    font-family: -apple-system, "Segoe UI", Tahoma, sans-serif;
+    margin: 0;
+    padding: 24px;
+  }
+  .panel {
+    max-width: 640px;
+    margin: 0 auto 28px;
+    border: 1px solid #3a382f;
+    border-radius: 12px;
+    padding: 4px 24px 16px;
+  }
+  .label {
+    display: inline-block;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .before .label { background: #5c2b2b; }
+  .after  .label { background: #2b5c33; }
+  code {
+    background: #2e2c25;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.9em;
+  }
+
+  /* === همان قواعد rtl-fix.css، فقط برای پنل "بعد" === */
+  .after p, .after li {
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
+  .after code {
+    unicode-bidi: isolate;
+    direction: ltr;
+  }
+</style>
+</head>
+<body>
+
+<div class="panel before">
+  <p><span class="label">قبل — بدون اکستنشن (چپ‌چین)</span></p>
+  <p>کپی شد: <code>shofazh-setup.skill</code> اسکیل ساخته شد و روی Desktop</p>
+  <p>مرحله به مرحله همه چیز کن — <code>/shofazh-setup</code> رو تایپ کن و Claude Code بکش و drop کن روی <code>.skill</code> جدید: فایل Mac برای نصب روی (clone، pip install، .env، launchd autostart) رو نصب می‌کنه.</p>
+  <ol start="4">
+    <li>بساز gitignore یا README بدون</li>
+    <li>URL repo رو (SSH یا HTTPS) بده تا push کنم</li>
+  </ol>
+</div>
+
+<div class="panel after">
+  <p><span class="label">بعد — با اکستنشن (تشخیص خودکار جهت)</span></p>
+  <p>کپی شد: <code>shofazh-setup.skill</code> اسکیل ساخته شد و روی Desktop</p>
+  <p>مرحله به مرحله همه چیز کن — <code>/shofazh-setup</code> رو تایپ کن و Claude Code بکش و drop کن روی <code>.skill</code> جدید: فایل Mac برای نصب روی (clone، pip install، .env، launchd autostart) رو نصب می‌کنه.</p>
+  <ol start="4">
+    <li>بساز gitignore یا README بدون</li>
+    <li>URL repo رو (SSH یا HTTPS) بده تا push کنم</li>
+  </ol>
+  <p>English paragraphs stay left-aligned automatically, like this one.</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+/*
+ * Claude RTL Fix
+ * هر بلوک متن (پاراگراف، آیتم لیست، تیتر و …) جهت خود را از اولین
+ * حرفِ قویِ متن تشخیص می‌دهد: متن فارسی راست‌چین و RTL می‌شود،
+ * متن انگلیسی همان‌طور چپ‌چین می‌ماند.
+ */
+
+p, li, h1, h2, h3, h4, h5, h6,
+blockquote, dd, dt, figcaption, summary,
+td, th {
+  unicode-bidi: plaintext !important;
+  text-align: start !important;
+}
+
+/* کادر تایپ پیام هم جهتش را از متن تشخیص بدهد */
+textarea,
+input[type="text"],
+input[type="search"],
+[contenteditable="true"],
+[contenteditable="true"] p {
+  unicode-bidi: plaintext !important;
+  text-align: start !important;
+}
+
+/* کد — چه بلوک کد و چه کد داخل جمله — همیشه LTR و دست‌نخورده بماند
+   تا چیزهایی مثل /shofazh-setup یا .skill وسط جملهٔ فارسی به‌هم نریزند */
+pre, code, kbd, samp,
+pre *, code * {
+  unicode-bidi: isolate !important;
+  direction: ltr !important;
+}
+
+pre {
+  text-align: left !important;
+}
